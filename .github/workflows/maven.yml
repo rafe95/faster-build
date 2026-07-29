@@ -25,8 +25,8 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
           cache: maven
-      - name: Compile (skip tests)
-        run: mvn -B -DskipTests package
+      - name: Compile and resolve test dependencies
+        run: mvn -B package -DskipTests dependency:go-offline
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
@@ -58,7 +58,7 @@ jobs:
           name: build-output
           path: target/
       - name: Run ${{ matrix.suite }} suite
-        run: mvn -B -o test -Dgroups=${{ matrix.suite }} -DfailIfNoTests=false
+        run: mvn -B test -Dgroups=${{ matrix.suite }} -DfailIfNoTests=false
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
