@@ -1,12 +1,14 @@
 package com.rafe95.faster_build.todo;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("todo")
 class TodoServiceTest {
 
     private TodoService todoService;
