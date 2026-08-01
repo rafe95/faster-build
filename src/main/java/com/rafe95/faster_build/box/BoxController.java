@@ -1,5 +1,6 @@
 package com.rafe95.faster_build.box;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -7,13 +8,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/boxes")
+@RequiredArgsConstructor
 public class BoxController {
 
     private final BoxService boxService;
-
-    public BoxController(BoxService boxService) {
-        this.boxService = boxService;
-    }
 
     @GetMapping
     public List<Box> getAll() {
